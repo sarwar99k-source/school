@@ -82,6 +82,9 @@ textarea{width:100%;margin-top:8px;padding:8px;border:1px solid var(--bd);border
 .mx th{position:sticky;top:0;z-index:3;background:var(--card)}
 .mx td:first-child,.mx th:first-child{position:sticky;right:0;z-index:2;background:var(--card);border-left:2px solid var(--bd)}
 .mx th:first-child{z-index:4}
+.mx td.xdc{cursor:pointer}
+.mx tr.xsl td,.mx tr.xsl td:first-child{background:#fde2e2!important}
+.mx tr.xsl td:first-child{box-shadow:inset -4px 0 0 #c0392b}
 select.bad{border:2px solid #c0392b;background:rgba(192,57,43,.15);color:#c0392b;font-weight:700}
 @media print{
  @page{size:A4 landscape;margin:0}
@@ -437,7 +440,7 @@ P.onclick=function(e){
 };
 
 /* ===== exams (two groups) ===== */
-var xg=0,xsub='t',xsel='',xarm='',xclr=0,XM=new Date();XM=new Date(XM.getFullYear(),XM.getMonth(),1);
+var xg=0,xsub='t',xsel='',xarm='',xclr=0,xid='',XM=new Date();XM=new Date(XM.getFullYear(),XM.getMonth(),1);
 function G(){return cfg.x.g[xg]}
 function xpd(k){var a=k.split('-');return new Date(+a[0],+a[1]-1,+a[2])}
 function xfd(k){var d=xpd(k);return DN[d.getDay()]+' '+d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear()}
@@ -534,28 +537,60 @@ function xrD(){
   h+='<div class="note">\u0626\u06d5\u06af\u06d5\u0631 \u062f\u06d5\u0633\u062a\u067e\u06ce\u06a9 \u06cc\u0627\u0646 \u0645\u0627\u0648\u06d5 \u0628\u06d5\u062a\u0627\u06b5 \u0628\u06ce\u062a\u060c \u0695\u06ce\u06a9\u062e\u0633\u062a\u0646\u06cc \u06af\u0634\u062a\u06cc\u06cc \u0626\u06d5\u0645 \u067e\u06c6\u0644\u06d5 \u0628\u06d5\u06a9\u0627\u0631\u062f\u06ce\u062a ('+hm(new Date(2000,0,1,+Gp.st.split(':')[0],+Gp.st.split(':')[1]).getTime())+' \u00b7 '+Gp.du+' \u062e\u0648\u0644\u06d5\u06a9).</div></div>';
   $('xb').innerHTML=h;
 }
+/* daily invigilators: selected day + balanced auto-assign */
+function xidDef(Gp){
+  var ds=Gp.days.map(function(d){return d.d});if(!ds.length)return'';
+  if(xid&&ds.indexOf(xid)>=0)return xid;
+  var td=key(new Date());if(ds.indexOf(td)>=0)return td;
+  for(var i=0;i<ds.length;i++)if(ds[i]>td)return ds[i];
+  return ds[ds.length-1];
+}
+function xcnt(upto){
+  var X=cfg.x,c={};X.tch.forEach(function(t){c[t]=0});
+  X.g.forEach(function(Gp,gi){Gp.days.forEach(function(d,di){if(upto&&d.d>upto)return;Gp.sec.forEach(function(sn,s){var t=xeff(gi,di,s);if(t)c[t]=(c[t]||0)+1})})});
+  return c;
+}
+function xassign(gi,di){
+  var X=cfg.x,Gp=X.g[gi],d=Gp.days[di],busy={},c={},S=Gp.sec.length;
+  X.tch.forEach(function(t){c[t]=0});
+  X.g.forEach(function(G2,g2){G2.days.forEach(function(d2,i2){
+    if(g2===gi&&i2===di)return;
+    G2.sec.forEach(function(sn,s){var t=xeff(g2,i2,s);if(!t)return;
+      if(d2.d===d.d)busy[t]=1;
+      if(d2.d<=d.d)c[t]=(c[t]||0)+1;});
+  })});
+  var N=X.tch.length,cand=X.tch.map(function(t,i){return{t:t,i:i}}).filter(function(o){return!busy[o.t]&&!xblk(o.t,d)});
+  cand.sort(function(a,b){return(c[a.t]-c[b.t])||((((a.i-di*S)%N)+N)%N-(((b.i-di*S)%N)+N)%N)});
+  var o={};for(var s=0;s<S;s++)o[s]=cand[s]?cand[s].t:'';
+  Gp.ov[d.d]=o;
+}
 function xrI(){
   var X=cfg.x,Gp=G();
   if(!Gp.days.length){$('xb').innerHTML='<div class="card"><div class="note">\u0633\u06d5\u0631\u06d5\u062a\u0627 \u0644\u06d5 \u00ab\u0695\u06c6\u0698\u06d5\u06a9\u0627\u0646\u00bb \u0695\u06c6\u0698\u06d5\u06a9\u0627\u0646\u06cc \u062a\u0627\u0642\u06cc\u06a9\u0631\u062f\u0646\u06d5\u0648\u06d5\u06cc \u00ab'+esc(Gp.n)+'\u00bb \u062f\u06cc\u0627\u0631\u06cc \u0628\u06a9\u06d5.</div></div>';return}
-  var cf=xconf(),h='';
+  var cf=xconf(),h='';xid=xidDef(Gp);var sdi=-1;Gp.days.forEach(function(d,i){if(d.d===xid)sdi=i});
   if(cf.msgs.length)h+='<div class="card" style="border-color:#c0392b;background:rgba(192,57,43,.12)"><b style="color:#c0392b">\u0626\u0627\u06af\u0627\u062f\u0627\u0631\u06cc</b>'+cf.msgs.map(function(m){return'<div style="color:#c0392b;font-weight:700;margin-top:4px">'+esc(m)+'</div>'}).join('')+'</div>';
   var zm=X.zm||(window.innerWidth<700?70:100);
-  h+='<div class="card"><div class="rowf" style="gap:6px;margin:0"><span class="lbl">\u0632\u0648\u0648\u0645:</span><button class="sm" data-xa="zm">\u2212</button><b id="xzl" style="min-width:44px;text-align:center">'+zm+'%</b><button class="sm" data-xa="zp">+</button><button class="sm" data-xa="zf">\u0628\u06d5\u067e\u06ce\u06cc \u067e\u0627\u0646\u06cc \u0634\u0627\u0634\u06d5</button><button class="sm" data-xa="z1">\u0661\u0660\u0660%</button><span class="lbl">\u0628\u0632\u0648\u06ce\u0646\u06d5:</span><button class="sm" data-xa="sr">\u25b6</button><button class="sm" data-xa="sl">\u25c0</button></div><div class="mx" id="xmx"><table id="xtb" style="zoom:'+(zm/100)+'"><tr><th>\u0695\u06c6\u0698 \u0648 \u0628\u06d5\u0631\u0648\u0627\u0631</th><th>\u067e\u06c6\u0644</th><th>\u0628\u0627\u0628\u06d5\u062a</th>'+Gp.sec.map(function(n){return'<th>'+esc(n)+'</th>'}).join('')+'</tr>';
+  h+='<div class="card"><div class="rowf" style="gap:6px;margin:0"><span class="lbl">\u0632\u0648\u0648\u0645:</span><button class="sm" data-xa="zm">\u2212</button><b id="xzl" style="min-width:44px;text-align:center">'+zm+'%</b><button class="sm" data-xa="zp">+</button><button class="sm" data-xa="zf">\u0628\u06d5\u067e\u06ce\u06cc \u067e\u0627\u0646\u06cc \u0634\u0627\u0634\u06d5</button><button class="sm" data-xa="z1">\u0661\u0660\u0660%</button><span class="lbl">\u0628\u0632\u0648\u06ce\u0646\u06d5:</span><button class="sm" data-xa="sr">\u25b6</button><button class="sm" data-xa="sl">\u25c0</button></div>'+
+  (sdi>=0?'<div class="rowf" style="gap:6px;margin:8px 0 0;align-items:center"><b style="color:#c0392b">\u0695\u06c6\u0698\u06cc \u0647\u06d5\u06b5\u0628\u0698\u06ce\u0631\u062f\u0631\u0627\u0648: '+xfd(xid)+'</b><button class="sm" data-xa="xas" style="background:var(--ac);color:var(--acx);border-color:var(--ac);font-weight:700">\u062f\u0627\u0646\u0627\u0646\u06cc \u062e\u06c6\u06a9\u0627\u0631\u06cc \u0686\u0627\u0648\u062f\u06ce\u0631\u0627\u0646 \u0628\u06c6 \u0626\u06d5\u0645 \u0695\u06c6\u0698\u06d5</button><button class="sm" data-xa="xar">\u06af\u06d5\u0695\u0627\u0646\u062f\u0646\u06d5\u0648\u06d5\u06cc \u0626\u06d5\u0645 \u0695\u06c6\u0698\u06d5 \u0628\u06c6 \u062f\u06c6\u062e\u06cc \u0633\u06d5\u0631\u06d5\u062a\u0627</button></div><div class="note" style="margin-top:4px">\u06a9\u0631\u062a\u06d5 \u0644\u06d5 \u0628\u06d5\u0631\u0648\u0627\u0631\u06cc \u0647\u06d5\u0631 \u0695\u06c6\u0698\u06ce\u06a9 \u0628\u06a9\u06d5 \u0628\u06c6 \u0647\u06d5\u06b5\u0628\u0698\u0627\u0631\u062f\u0646\u06cc. \u062f\u0648\u06af\u0645\u06d5\u06a9\u06d5 \u0686\u0627\u0648\u062f\u06ce\u0631\u0627\u0646 \u0628\u06d5 \u06cc\u06d5\u06a9\u0633\u0627\u0646\u06cc \u062f\u0627\u0628\u06d5\u0634 \u062f\u06d5\u06a9\u0627\u062a (\u0626\u06d5\u0648\u0627\u0646\u06d5\u06cc \u06a9\u06d5\u0645\u062a\u0631 \u0686\u0627\u0648\u062f\u06ce\u0631\u06cc\u06cc\u0627\u0646 \u06a9\u0631\u062f\u0648\u0648\u06d5 \u067e\u06ce\u0634 \u062f\u06d5\u062e\u0631\u06ce\u0646\u060c \u0645\u0627\u0645\u06c6\u0633\u062a\u0627\u06cc \u0628\u0627\u0628\u06d5\u062a\u06cc \u0626\u06d5\u0648 \u0695\u06c6\u0698\u06d5 \u0648 \u0626\u06d5\u0648\u0627\u0646\u06d5\u06cc \u0644\u06d5 \u067e\u06c6\u0644\u06d5\u06a9\u06d5\u06cc \u062a\u0631\u06cc \u0647\u06d5\u0645\u0627\u0646 \u0695\u06c6\u0698\u062f\u0627 \u0686\u0627\u0648\u062f\u06ce\u0631\u0646 \u062f\u0627\u0646\u0627\u0646\u0631\u06ce\u0646). \u067e\u0627\u0634\u0627\u0646 \u062f\u06d5\u062a\u0648\u0627\u0646\u06cc\u062a \u0647\u06d5\u0631 \u062e\u0627\u0646\u06d5\u06cc\u06d5\u06a9 \u0628\u06d5 \u062f\u06d5\u0633\u062a \u0628\u06af\u06c6\u0695\u06cc\u062a.</div>':'')+
+  '<div class="mx" id="xmx"><table id="xtb" style="zoom:'+(zm/100)+'"><tr><th>\u0695\u06c6\u0698 \u0648 \u0628\u06d5\u0631\u0648\u0627\u0631</th><th>\u067e\u06c6\u0644</th><th>\u0628\u0627\u0628\u06d5\u062a</th>'+Gp.sec.map(function(n){return'<th>'+esc(n)+'</th>'}).join('')+'</tr>';
   Gp.days.forEach(function(d,di){
     var p=xpd(d.d);
-    h+='<tr><td style="white-space:nowrap"><b>'+DN[p.getDay()]+'</b><br>'+p.getDate()+'/'+(p.getMonth()+1)+'/'+p.getFullYear()+'</td><td>'+esc(xgs(xgr(Gp,d)))+'</td><td>'+(esc(xss(d))||'\u2014')+'</td>'+Gp.sec.map(function(sn,s){
+    h+='<tr'+(d.d===xid?' class="xsl"':'')+' data-xr="'+d.d+'"><td class="xdc" data-xd="'+d.d+'" title="\u06a9\u0631\u062a\u06d5 \u0628\u06a9\u06d5 \u0628\u06c6 \u0647\u06d5\u06b5\u0628\u0698\u0627\u0631\u062f\u0646\u06cc \u0626\u06d5\u0645 \u0695\u06c6\u0698\u06d5" style="white-space:nowrap"><b>'+DN[p.getDay()]+'</b><br>'+p.getDate()+'/'+(p.getMonth()+1)+'/'+p.getFullYear()+'</td><td>'+esc(xgs(xgr(Gp,d)))+'</td><td>'+(esc(xss(d))||'\u2014')+'</td>'+Gp.sec.map(function(sn,s){
       var v=xeff(xg,di,s),bd=cf.bad[xg+'_'+di+'_'+s],usd={};
       Gp.sec.forEach(function(q,s2){if(s2!==s){var u=xeff(xg,di,s2);if(u)usd[u]=1}});
       return'<td><select data-xi="'+di+'" data-s="'+s+'"'+(bd?' class="bad"':'')+' style="min-width:105px"><option value="">\u2014</option>'+X.tch.filter(function(n){return n===v||!usd[n]}).map(function(n){var b2=xblk(n,d)&&n!==v;return'<option'+(n===v?' selected':'')+(b2?' disabled':'')+'>'+esc(n)+'</option>'}).join('')+(v&&X.tch.indexOf(v)<0?'<option selected>'+esc(v)+'</option>':'')+'</select></td>';
     }).join('')+'</tr>';
   });
-  h+='</table></div></div><div class="card">'+(X.tch.length?'':'<div class="note" style="margin-bottom:8px">\u0647\u06ce\u0634\u062a\u0627 \u0645\u0627\u0645\u06c6\u0633\u062a\u0627 \u0632\u06cc\u0627\u062f \u0646\u06d5\u06a9\u0631\u0627\u0648\u06d5. \u0628\u0686\u06c6 \u0628\u06c6 \u00ab\u0695\u06ce\u06a9\u062e\u0633\u062a\u0646\u00bb \u0648 \u0646\u0627\u0648\u06cc \u0645\u0627\u0645\u06c6\u0633\u062a\u0627\u06cc\u0627\u0646 \u0628\u0646\u0648\u0648\u0633\u06d5.</div>')+
+  var cc=xcnt('');
+  h+='</table></div>'+(X.tch.length?'<div class="note" style="margin-top:8px"><b>\u0698\u0645\u0627\u0631\u06d5\u06cc \u0686\u0627\u0648\u062f\u06ce\u0631\u06cc \u0647\u06d5\u0631 \u0645\u0627\u0645\u06c6\u0633\u062a\u0627\u06cc\u06d5\u06a9 (\u0647\u06d5\u0631\u062f\u0648\u0648 \u067e\u06c6\u0644):</b> '+X.tch.map(function(t){return esc(t)+' <b>'+(cc[t]||0)+'</b>'}).join(' \u00b7 ')+'</div>':'')+'</div><div class="card">'+(X.tch.length?'':'<div class="note" style="margin-bottom:8px">\u0647\u06ce\u0634\u062a\u0627 \u0645\u0627\u0645\u06c6\u0633\u062a\u0627 \u0632\u06cc\u0627\u062f \u0646\u06d5\u06a9\u0631\u0627\u0648\u06d5. \u0628\u0686\u06c6 \u0628\u06c6 \u00ab\u0695\u06ce\u06a9\u062e\u0633\u062a\u0646\u00bb \u0648 \u0646\u0627\u0648\u06cc \u0645\u0627\u0645\u06c6\u0633\u062a\u0627\u06cc\u0627\u0646 \u0628\u0646\u0648\u0648\u0633\u06d5.</div>')+
   '<div class="row" style="display:flex;gap:8px;flex-wrap:wrap"><button class="sm" data-xa="p1" style="background:var(--ac);color:var(--acx);border-color:var(--ac);font-weight:700">\u0686\u0627\u067e\u06cc \u0626\u06d5\u0645 \u062e\u0634\u062a\u06d5\u06cc\u06d5 (A4 \u067e\u0627\u0646)</button><button class="sm" data-xa="p2">\u0686\u0627\u067e\u06cc \u0647\u06d5\u0631\u062f\u0648\u0648 \u062e\u0634\u062a\u06d5\u06a9\u06d5</button></div>'+
   '<div class="note" style="margin-top:8px">\u062e\u0627\u0646\u06d5\u06a9\u0627\u0646 \u062e\u06c6\u06a9\u0627\u0631\u0627\u0646\u06d5 \u067e\u0695\u062f\u06d5\u0628\u0646\u06d5\u0648\u06d5 (\u0645\u0627\u0645\u06c6\u0633\u062a\u0627\u06cc \u0661 \u0628\u06c6 \u06a9\u06d5\u0631\u062a\u06cc \u0661 \u0644\u06d5 \u06cc\u06d5\u06a9\u06d5\u0645 \u0695\u06c6\u0698\u062f\u0627\u060c \u062f\u0648\u0627\u062a\u0631 \u0628\u06d5\u067e\u06ce\u06cc \u00ab\u0633\u0648\u0695\u0627\u0646\u06d5\u0648\u06d5\u00bb). \u0645\u0627\u0645\u06c6\u0633\u062a\u0627\u06cc\u0627\u0646\u06cc \u0628\u0627\u0628\u06d5\u062a\u06cc \u0626\u06d5\u0648 \u0695\u06c6\u0698\u06d5 \u062e\u06c6\u06a9\u0627\u0631\u0627\u0646\u06d5 \u062f\u06d5\u0631\u0647\u06ce\u0646\u0631\u0627\u0648\u0646 \u0648 \u0644\u06d5 \u0644\u06cc\u0633\u062a\u06d5\u06a9\u06d5\u062f\u0627 \u0646\u0627\u06a9\u0631\u06ce\u0646 \u0628\u06d5 \u062f\u06d5\u0633\u062a \u0647\u06d5\u06b5\u0628\u0698\u06ce\u0631\u062f\u0631\u06ce\u0646. \u0647\u06d5\u0631 \u0645\u0627\u0645\u06c6\u0633\u062a\u0627\u06cc\u06d5\u06a9 \u0626\u06d5\u06af\u06d5\u0631 \u0644\u06d5 \u0647\u06d5\u0645\u0627\u0646 \u0695\u06c6\u0698\u062f\u0627 \u062f\u0648\u0648 \u06a9\u06d5\u0631\u062a\u06cc \u067e\u06ce\u062f\u0631\u0627\u060c \u0628\u06d5 \u0633\u0648\u0648\u0631 \u062f\u06d5\u0631\u062f\u06d5\u06a9\u06d5\u0648\u06ce\u062a.</div><div style="margin-top:8px"><button class="sm x" data-xa="clr">\u06af\u06d5\u0695\u0627\u0646\u062f\u0646\u06d5\u0648\u06d5\u06cc \u0647\u06d5\u0645\u0648\u0648 \u062e\u0627\u0646\u06d5\u06a9\u0627\u0646\u06cc \u0626\u06d5\u0645 \u067e\u06c6\u0644\u06d5 \u0628\u06c6 \u062e\u06c6\u06a9\u0627\u0631</button></div></div>';
   var om=$('xmx'),sl=om?om.scrollLeft:0,stp=om?om.scrollTop:0;
   $('xb').innerHTML=h;
-  var m=$('xmx');if(m){xmh();m.scrollLeft=sl;m.scrollTop=stp}
+  var m=$('xmx');if(m){xmh();m.scrollLeft=sl;m.scrollTop=stp;
+    if(!om||xidJump){xidJump=0;var rw=m.querySelector('tr.xsl');if(rw){var th=m.querySelector('th');m.scrollTop=Math.max(0,rw.offsetTop-(th?th.offsetHeight:0)-4)}}}
 }
+var xidJump=0;
 function xmh(){var m=$('xmx');if(!m)return;m.style.maxHeight=Math.max(260,Math.round(window.innerHeight-m.getBoundingClientRect().top-14))+'px'}
 window.addEventListener('resize',function(){if(!$('p-x').hidden&&xsub==='i')xmh()});
 function xrG(){
@@ -656,7 +691,8 @@ if(window.claude&&window.claude.use){$('xp').hidden=true;$('xpn').textContent='\
 $('xgrp').onclick=function(e){var b=e.target.closest('[data-g]');if(!b)return;xg=+b.dataset.g;xsel='';xarm='';xr()};
 $('xsub').onclick=function(e){var b=e.target.closest('[data-x]');if(!b)return;xsub=b.dataset.x;xr()};
 $('xb').onclick=function(e){
-  var X=cfg.x,Gp=G(),c=e.target.closest('[data-xk]'),b=e.target.closest('[data-xa]');
+  var X=cfg.x,Gp=G(),c=e.target.closest('[data-xk]'),b=e.target.closest('[data-xa]'),dc=e.target.closest('[data-xd]');
+  if(dc){xid=dc.dataset.xd;var tb=$('xtb');if(tb){Array.prototype.forEach.call(tb.querySelectorAll('tr.xsl'),function(r){r.classList.remove('xsl')});var rr=tb.querySelector('tr[data-xr="'+xid+'"]');if(rr)rr.classList.add('xsl')}xrI();return}
   if(c){
     var k=c.dataset.xk;
     if(!xday(k)){Gp.days.push({d:k,sub:'',st:'',du:0});Gp.days.sort(function(a,b){return a.d<b.d?-1:1});xarm='';save();xr();return}
@@ -694,6 +730,12 @@ $('xb').onclick=function(e){
   if(a==='sr'||a==='sl'){var m=$('xmx');if(m)m.scrollBy({left:a==='sr'?300:-300,behavior:'smooth'});return}
   if(a==='p1'){xOpenP(false);return}
   if(a==='p2'){xOpenP(true);return}
+  if(a==='xas'||a==='xar'){
+    var di3=-1;Gp.days.forEach(function(d,i){if(d.d===xid)di3=i});if(di3<0)return;
+    if(a==='xar'){delete Gp.ov[xid];save();xrI();return}
+    var o3=Gp.ov[xid];if(o3&&Object.keys(o3).length&&!confirm('\u0626\u06d5\u0645 \u0695\u06c6\u0698\u06d5 \u067e\u06ce\u0634\u062a\u0631 \u06af\u06c6\u0695\u0627\u0646\u06a9\u0627\u0631\u06cc \u062a\u06ce\u062f\u0627 \u06a9\u0631\u0627\u0648\u06d5. \u0686\u0627\u0648\u062f\u06ce\u0631\u0627\u0646\u06cc \u0646\u0648\u06ce \u062f\u0627\u0628\u0646\u0631\u06ce\u0646\u061f'))return;
+    xassign(xg,di3);save();xrI();return;
+  }
   if(a==='clr'){
     if(!xclr){xclr=1;b.textContent='\u062f\u0648\u0648\u0628\u0627\u0631\u06d5 \u06a9\u0631\u062a\u06d5 \u0628\u06a9\u06d5 \u0628\u06c6 \u062f\u06b5\u0646\u06cc\u0627\u0628\u0648\u0648\u0646';setTimeout(function(){xclr=0;b.textContent='\u06af\u06d5\u0695\u0627\u0646\u062f\u0646\u06d5\u0648\u06d5\u06cc \u0647\u06d5\u0645\u0648\u0648 \u062e\u0627\u0646\u06d5\u06a9\u0627\u0646\u06cc \u0626\u06d5\u0645 \u067e\u06c6\u0644\u06d5 \u0628\u06c6 \u062e\u06c6\u06a9\u0627\u0631'},4000);return}
     xclr=0;Gp.ov={};save();xr();return;
