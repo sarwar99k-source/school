@@ -204,7 +204,7 @@ if(!cfg.b)cfg.b=defB();
 if(!cfg.x)cfg.x=defX();
 fixX();
 if(!cfg.b.t2){cfg.b.t2='chime';cfg.b.r2=1}
-function save(){try{localStorage.setItem('lt1',JSON.stringify({c:cfg,r:run}))}catch(e){}tK=''}
+function save(){if(!(window.SY&&SY.mute))cfg._mt=Date.now();try{localStorage.setItem('lt1',JSON.stringify({c:cfg,r:run}))}catch(e){}tK='';if(window.syQ)syQ()}
 
 function isSch(s,d){var b=s.d.indexOf(d.getDay())>=0;return cfg.h[key(d)]?!b:b}
 function segs(d){
@@ -355,6 +355,7 @@ function rs(){
     s.it.forEach(function(x,i){h+='<tr class="'+(x.r?'rest':'')+'"><td><input type="text" class="tx" data-a="in" data-s="'+si+'" data-i="'+i+'" value="'+esc(x.n)+'"></td><td><input type="number" min="1" max="300" data-a="im" data-s="'+si+'" data-i="'+i+'" value="'+x.m+'"> <span class="lbl">\u062e\u0648\u0644\u06d5\u06a9</span></td><td><button class="sm x" data-a="del" data-s="'+si+'" data-i="'+i+'">\u2715</button></td></tr>'});
     h+='</table><div class="rowf" style="margin-top:10px"><button class="sm" data-a="al" data-s="'+si+'">+ \u0648\u0627\u0646\u06d5</button><button class="sm" data-a="ar" data-s="'+si+'">+ \u0695\u06ce\u0633\u062a</button></div></div>';
   });
+  h+='<div class="card"><b style="font-size:17px">\u0647\u0627\u0648\u0628\u06d5\u0634\u06cc \u0626\u06c6\u0646\u06b5\u0627\u06cc\u0646 (\u0645\u06c6\u0628\u0627\u06cc\u0644 \u21c4 \u06a9\u06c6\u0645\u067e\u06cc\u0648\u062a\u06d5\u0631)</b><div class="note" id="syst" style="margin:6px 0;font-weight:700">'+esc(SY.st||'')+'</div><div class="rowf" id="sybt">'+syBtns()+'</div><div class="note" style="margin-top:6px">\u06a9\u0627\u062a\u06ce\u06a9 \u0644\u06d5 \u0647\u06d5\u0645\u0648\u0648 \u0626\u0627\u0645\u06ce\u0631\u06d5\u06a9\u0627\u0646 \u0628\u06d5 \u0647\u06d5\u0645\u0627\u0646 \u062c\u06cc\u0645\u06ce\u06b5 \u0686\u0648\u0648\u06cc\u062a\u06d5 \u0698\u0648\u0648\u0631\u06d5\u0648\u06d5\u060c \u0647\u06d5\u0631 \u06af\u06c6\u0695\u0627\u0646\u06a9\u0627\u0631\u06cc\u06cc\u06d5\u06a9 \u0644\u06d5 \u06cc\u06d5\u06a9\u06ce\u06a9\u06cc\u0627\u0646 \u062f\u06d5\u06a9\u06d5\u06cc\u062a \u0644\u06d5 \u0686\u06d5\u0646\u062f \u0686\u0631\u06a9\u06d5\u06cc\u06d5\u06a9\u062f\u0627 \u0644\u06d5 \u0626\u06d5\u0648\u0627\u0646\u06cc \u062a\u0631 \u062f\u06d5\u0631\u062f\u06d5\u06a9\u06d5\u0648\u06ce\u062a. \u062f\u0627\u062a\u0627\u06a9\u0627\u0646 \u0644\u06d5 \u067e\u0695\u06c6\u0698\u06d5\u06cc Firebase\u06cc \u062e\u06c6\u062a \u0647\u06d5\u06b5\u062f\u06d5\u06af\u06cc\u0631\u06ce\u0646 \u0648 \u062a\u06d5\u0646\u0647\u0627 \u0628\u06d5 \u062c\u06cc\u0645\u06ce\u06b5\u06d5\u06a9\u06d5\u06cc \u062a\u06c6 \u062f\u06d5\u06a9\u0631\u06ce\u0646\u06d5\u0648\u06d5. \u06cc\u06d5\u06a9\u06d5\u0645 \u062c\u0627\u0631 \u0644\u06d5\u0648 \u0626\u0627\u0645\u06ce\u0631\u06d5\u0648\u06d5 \u0628\u0686\u06c6 \u0698\u0648\u0648\u0631\u06d5\u0648\u06d5 \u06a9\u06d5 \u062a\u06d5\u0648\u0627\u0648\u062a\u0631\u06cc\u0646 \u062f\u0627\u062a\u0627\u06cc \u062a\u06ce\u062f\u0627\u06cc\u06d5.</div></div>';
   h+='<div class="card"><b style="font-size:17px">\u067e\u0627\u0634\u06d5\u06a9\u06d5\u0648\u062a\u06a9\u0631\u062f\u0646 \u0648 \u06af\u06d5\u0695\u0627\u0646\u062f\u0646\u06d5\u0648\u06d5\u06cc \u062f\u0627\u062a\u0627</b><div class="note" style="margin:6px 0">\u0647\u06d5\u0645\u0648\u0648 \u062f\u0627\u062a\u0627\u06a9\u0627\u0646 (\u062e\u0634\u062a\u06d5\u06cc \u0648\u0627\u0646\u06d5\u060c \u0695\u06c6\u0698\u06d5\u06a9\u0627\u0646\u06cc \u062a\u0627\u0642\u06cc\u06a9\u0631\u062f\u0646\u06d5\u0648\u06d5\u060c \u0645\u0627\u0645\u06c6\u0633\u062a\u0627\u06cc\u0627\u0646\u060c \u0646\u0627\u0648\u06cc \u0642\u0648\u062a\u0627\u0628\u06cc\u0627\u0646\u060c \u062a\u06c6\u0645\u0627\u0631\u06cc \u063a\u0627\u0626\u0628\u0627\u062a\u060c \u0695\u06ce\u06a9\u062e\u0633\u062a\u0646\u06cc \u0686\u0627\u067e \u0648 \u0641\u06c6\u0646\u062a) \u062f\u06d5\u0628\u0646\u06d5 \u06cc\u06d5\u06a9 \u0641\u0627\u06cc\u0644. \u0626\u06d5\u0648 \u0641\u0627\u06cc\u0644\u06d5 \u0644\u06d5 \u0626\u0627\u0645\u06ce\u0631\u06ce\u06a9\u06cc \u062a\u0631\u062f\u0627 \u0628\u06af\u06d5\u0695\u06ce\u0646\u06d5\u0648\u06d5 \u062a\u0627\u06a9\u0648 \u0647\u06d5\u0645\u0627\u0646 \u062f\u0627\u062a\u0627\u062a \u0647\u06d5\u0628\u06ce\u062a.</div><div class="rowf"><button class="sm" data-a="exp" style="background:var(--ac);color:var(--acx);border-color:var(--ac);font-weight:700">\u067e\u0627\u0634\u06d5\u06a9\u06d5\u0648\u062a\u06a9\u0631\u062f\u0646\u06cc \u062f\u0627\u062a\u0627 (\u0641\u0627\u06cc\u0644)</button><button class="sm" data-a="imp">\u06af\u06d5\u0695\u0627\u0646\u062f\u0646\u06d5\u0648\u06d5\u06cc \u062f\u0627\u062a\u0627 \u0644\u06d5 \u0641\u0627\u06cc\u0644</button></div><input type="file" id="imf" accept=".json,application/json" hidden><div class="note" id="imn"></div><div class="rowf" style="margin-top:6px"><button class="sm" data-a="txs">\u062f\u06d5\u0642\u06cc \u067e\u0627\u0634\u06d5\u06a9\u06d5\u0648\u062a (\u06a9\u06c6\u067e\u06cc/\u067e\u06d5\u06cc\u0633\u062a)</button></div><div id="imbox" hidden><textarea id="imt" rows="5" placeholder="\u062f\u06d5\u0642\u06cc \u067e\u0627\u0634\u06d5\u06a9\u06d5\u0648\u062a \u0644\u06ce\u0631\u06d5 \u067e\u06d5\u06cc\u0633\u062a \u0628\u06a9\u06d5\u060c \u067e\u0627\u0634\u0627\u0646 \u00ab\u06af\u06d5\u0695\u0627\u0646\u062f\u0646\u06d5\u0648\u06d5 \u0644\u06d5 \u062f\u06d5\u0642\u00bb \u0644\u06ce\u0628\u062f\u06d5"></textarea><div class="rowf" style="margin-top:6px"><button class="sm" data-a="txc">\u06a9\u06c6\u067e\u06cc\u06a9\u0631\u062f\u0646\u06cc \u062f\u06d5\u0642\u06cc \u0626\u06ce\u0633\u062a\u0627</button><button class="sm" data-a="txi">\u06af\u06d5\u0695\u0627\u0646\u062f\u0646\u06d5\u0648\u06d5 \u0644\u06d5 \u062f\u06d5\u0642</button></div><div class="note">\u0626\u06d5\u0645 \u0695\u06ce\u06af\u0627\u06cc\u06d5 \u0628\u06c6 \u06a9\u0627\u062a\u06ce\u06a9\u06d5 \u06a9\u06d5 \u0647\u06d5\u06b5\u0628\u0698\u0627\u0631\u062f\u0646\u06cc \u0641\u0627\u06cc\u0644 \u0644\u06d5 \u0626\u06d5\u067e\u06d5\u06a9\u06d5\u062f\u0627 \u06a9\u0627\u0631 \u0646\u0627\u06a9\u0627\u062a: \u062f\u06d5\u0642\u06d5\u06a9\u06d5 \u06a9\u06c6\u067e\u06cc \u0628\u06a9\u06d5 \u0648 \u0628\u06d5 \u0648\u0627\u062a\u0633\u0626\u0627\u067e/\u062a\u06ce\u0644\u06ce\u06af\u0631\u0627\u0645 \u0628\u06c6 \u062e\u06c6\u062a \u0628\u06cc\u0646\u06ce\u0631\u06d5\u060c \u0644\u06d5\u0648\u06ce \u06a9\u06c6\u067e\u06cc \u0628\u06a9\u06d5 \u0648 \u0644\u06ce\u0631\u06d5 \u067e\u06d5\u06cc\u0633\u062a\u06cc \u0628\u06a9\u06d5. (\u0641\u0627\u06cc\u0644\u06cc \u0641\u06c6\u0646\u062a \u0644\u06d5 \u062f\u06d5\u0642\u06d5\u06a9\u06d5\u062f\u0627 \u0646\u06cc\u06cc\u06d5.)</div></div></div>';
   h+='<button class="btn go" data-a="home" style="width:100%;margin-bottom:14px">\u06af\u06d5\u0695\u0627\u0646\u06d5\u0648\u06d5 \u0628\u06c6 \u0633\u06d5\u0631\u06d5\u062a\u0627</button><button class="sm x" data-a="rst" id="rst">\u06af\u06d5\u0695\u0627\u0646\u062f\u0646\u06d5\u0648\u06d5 \u0628\u06c6 \u0695\u06ce\u06a9\u062e\u0633\u062a\u0646\u06cc \u0633\u06d5\u0631\u06d5\u062a\u0627</button><div class="note">\u0647\u06d5\u0645\u0648\u0648 \u06af\u06c6\u0695\u0627\u0646\u06a9\u0627\u0631\u06cc\u06cc\u06d5\u06a9 \u062e\u06c6\u06a9\u0627\u0631\u0627\u0646\u06d5 \u0647\u06d5\u06b5\u062f\u06d5\u06af\u06cc\u0631\u06ce\u062a \u0648 \u0626\u06d5\u067e\u06d5\u06a9\u06d5 \u062f\u06d5\u0633\u062a \u0628\u06d5\u062c\u06ce \u0628\u06d5\u06a9\u0627\u0631\u06cc \u062f\u06d5\u0647\u06ce\u0646\u06ce\u062a.</div>';
   $('p-s').innerHTML=h;
@@ -406,6 +407,10 @@ P.onclick=function(e){
   else if(a==='del'){if(s.it.length>1)s.it.splice(t.dataset.i,1)}
   else if(a==='al'){var c=s.it.filter(function(x){return!x.r}).length+1;s.it.push(L(c,40))}
   else if(a==='ar'){var c2=s.it.filter(function(x){return x.r}).length+1;s.it.push(R(c2,10))}
+  else if(a==='syin'){syIn();return}
+  else if(a==='syout'){if(confirm('\u0644\u06d5\u0645 \u0626\u0627\u0645\u06ce\u0631\u06d5 \u062f\u06d5\u0631\u0628\u0686\u06cc\u062a\u061f \u062f\u0627\u062a\u0627\u06a9\u0627\u0646\u06cc \u0626\u06d5\u0645 \u0626\u0627\u0645\u06ce\u0631\u06d5 \u062f\u06d5\u0645\u06ce\u0646\u0646\u06d5\u0648\u06d5\u060c \u0628\u06d5\u06b5\u0627\u0645 \u0686\u06cc\u062a\u0631 \u0647\u0627\u0648\u0628\u06d5\u0634 \u0646\u0627\u06a9\u0631\u06ce\u0646.'))firebase.auth().signOut();return}
+  else if(a==='sypush'){if(confirm('\u062f\u0627\u062a\u0627\u06cc \u0626\u06d5\u0645 \u0626\u0627\u0645\u06ce\u0631\u06d5 \u0628\u0646\u06ce\u0631\u062f\u0631\u06ce\u062a \u0628\u06c6 \u0647\u06d5\u0645\u0648\u0648 \u0626\u0627\u0645\u06ce\u0631\u06d5\u06a9\u0627\u0646\u061f \u062f\u0627\u062a\u0627\u06cc \u0626\u0627\u0645\u06ce\u0631\u06d5\u06a9\u0627\u0646\u06cc \u062a\u0631 \u062f\u06d5\u06af\u06c6\u0695\u062f\u0631\u06ce\u062a \u0628\u06d5\u0645 \u062f\u0627\u062a\u0627\u06cc\u06d5.')){cfg._mt=Date.now();save();SY.last='';syPush()}return}
+  else if(a==='syprev'){var pv=null;try{pv=JSON.parse(localStorage.getItem('lt1_prev'))}catch(e){}if(!pv||!pv.c){syUI('\u0647\u06cc\u0686 \u062f\u0627\u062a\u0627\u06cc\u06d5\u06a9\u06cc \u067e\u06ce\u0634\u0648\u0648 \u0646\u06cc\u06cc\u06d5.');return}if(!confirm('\u062f\u0627\u062a\u0627\u06cc \u0626\u06d5\u0645 \u0626\u0627\u0645\u06ce\u0631\u06d5 \u062f\u06d5\u06af\u06d5\u0695\u06ce\u062a\u06d5\u0648\u06d5 \u0628\u06c6 \u0626\u06d5\u0648\u06d5\u06cc \u067e\u06ce\u0634 \u062f\u0648\u0627\u06cc\u06cc\u0646 \u0646\u0648\u06ce\u06a9\u0631\u062f\u0646\u06d5\u0648\u06d5\u06cc \u0626\u06c6\u0646\u06b5\u0627\u06cc\u0646 \u0647\u06d5\u0628\u0648\u0648\u060c \u0648 \u062f\u06d5\u0646\u06ce\u0631\u062f\u0631\u06ce\u062a \u0628\u06c6 \u0626\u0627\u0645\u06ce\u0631\u06d5\u06a9\u0627\u0646\u06cc \u062a\u0631. \u062f\u06b5\u0646\u06cc\u0627\u06cc\u062a\u061f'))return;cfg=pv.c;if(!cfg.b)cfg.b=defB();if(!cfg.x)cfg.x=defX();fixX();cfg._mt=Date.now();save();SY.last='';syPush();rs();return}
   else if(a==='txs'){var bx=$('imbox');bx.hidden=!bx.hidden;if(!bx.hidden&&!$('imt').value)$('imt').value=bkTxt();return}
   else if(a==='txc'){
     var tx=$('imt');if(!tx.value)tx.value=bkTxt();tx.focus();tx.select();
@@ -941,6 +946,75 @@ $('xpall').onclick=function(){
   if(IS_PUB){xpShowAll=!xpShowAll;this.textContent=xpShowAll?'\u062a\u06d5\u0646\u0647\u0627 \u0626\u06d5\u0645 \u0644\u0627\u067e\u06d5\u0695\u06d5\u06cc\u06d5':'\u0646\u06cc\u0634\u0627\u0646\u062f\u0627\u0646\u06cc \u0647\u06d5\u0645\u0648\u0648 \u0644\u0627\u067e\u06d5\u0695\u06d5\u06a9\u0627\u0646';xre();return}
   xpShowAll=true;xre();window.print();xpShowAll=false;xre();
 };
+/* ===== online sync (Firebase, per-user private data) ===== */
+var FBC={apiKey:"AIzaSyCzK7tBPgz040kaPzqcMxua4aHx8Utkddc",authDomain:"qaiwan-school.firebaseapp.com",projectId:"qaiwan-school",storageBucket:"qaiwan-school.firebasestorage.app",messagingSenderId:"140726340429",appId:"1:140726340429:web:155294cafe43a579284504"};
+var SY={on:0,user:null,db:null,unsub:null,last:'',st:'',mute:0,qt:0,qp:0,dev:''};
+try{SY.dev=localStorage.getItem('lt1dev');if(!SY.dev){SY.dev=Math.random().toString(36).slice(2,10);localStorage.setItem('lt1dev',SY.dev)}}catch(e){SY.dev='x'}
+SY.can=/github\.io$|^localhost$|^127\./.test(location.hostname);
+SY.st=SY.can?'\u067e\u06d5\u06cc\u0648\u06d5\u0633\u062a\u0628\u0648\u0648\u0646 \u0628\u06d5 \u0633\u06ce\u0631\u06a4\u06d5\u0631\u2026':'\u0647\u0627\u0648\u0628\u06d5\u0634\u06cc \u0626\u06c6\u0646\u06b5\u0627\u06cc\u0646 \u062a\u06d5\u0646\u0647\u0627 \u0644\u06d5 \u0644\u06cc\u0646\u06a9\u06cc sarwar99k-source.github.io/school \u06a9\u0627\u0631\u062f\u06d5\u06a9\u0627\u062a.';
+function sytm(){var d=new Date();return p2(d.getHours())+':'+p2(d.getMinutes())+':'+p2(d.getSeconds())}
+function syBtns(){
+  if(!SY.can||!SY.on)return'';
+  if(!SY.user)return'<button class="sm" data-a="syin" style="background:var(--ac);color:var(--acx);border-color:var(--ac);font-weight:700">\u0686\u0648\u0648\u0646\u06d5\u0698\u0648\u0648\u0631\u06d5\u0648\u06d5 \u0628\u06d5 Google</button>';
+  return'<button class="sm" data-a="sypush">\u0646\u0627\u0631\u062f\u0646\u06cc \u062f\u0627\u062a\u0627\u06cc \u0626\u06d5\u0645 \u0626\u0627\u0645\u06ce\u0631\u06d5 \u0628\u06c6 \u0647\u06d5\u0645\u0648\u0648 \u0626\u0627\u0645\u06ce\u0631\u06d5\u06a9\u0627\u0646</button><button class="sm" data-a="syprev">\u06af\u06d5\u0695\u0627\u0646\u062f\u0646\u06d5\u0648\u06d5\u06cc \u062f\u0627\u062a\u0627\u06cc \u067e\u06ce\u0634\u0648\u0648\u06cc \u0626\u06d5\u0645 \u0626\u0627\u0645\u06ce\u0631\u06d5</button><button class="sm x" data-a="syout">\u062f\u06d5\u0631\u0686\u0648\u0648\u0646</button>';
+}
+function syUI(t){if(t!=null)SY.st=t;var e=$('syst');if(e)e.textContent=SY.st;var b=$('sybt');if(b)b.innerHTML=syBtns();var d=$('sydot');if(d){d.textContent=SY.user?'\u2601':'';d.title=SY.st}}
+function syLoad(i,cb){var L=['app','auth','firestore'];if(i>=L.length)return cb();var sc=document.createElement('script');sc.src='https://www.gstatic.com/firebasejs/10.12.2/firebase-'+L[i]+'-compat.js';sc.onload=function(){syLoad(i+1,cb)};sc.onerror=function(){syUI('\u0646\u06d5\u062a\u0648\u0627\u0646\u0631\u0627 \u067e\u06d5\u06cc\u0648\u06d5\u0633\u062a \u0628\u06ce\u062a \u0628\u06d5 \u0633\u06ce\u0631\u06a4\u06d5\u0631 (\u0626\u06cc\u0646\u062a\u06d5\u0631\u0646\u06ce\u062a \u0628\u067e\u0634\u06a9\u0646\u06d5 \u0648 \u0644\u0627\u067e\u06d5\u0695\u06d5\u06a9\u06d5 \u0646\u0648\u06ce \u0628\u06a9\u06d5\u0631\u06d5\u0648\u06d5).')};document.head.appendChild(sc)}
+function syInit(){
+  if(!SY.can)return;
+  syLoad(0,function(){
+    try{firebase.initializeApp(FBC);SY.db=firebase.firestore();SY.on=1}catch(e){syUI('\u0647\u06d5\u06b5\u06d5: '+e.message);return}
+    firebase.auth().getRedirectResult().catch(function(e){syUI('\u0647\u06d5\u06b5\u06d5 \u0644\u06d5 \u0686\u0648\u0648\u0646\u06d5\u0698\u0648\u0648\u0631\u06d5\u0648\u06d5: '+(e.code||e.message))});
+    firebase.auth().onAuthStateChanged(function(u){
+      SY.user=u;if(SY.unsub){SY.unsub();SY.unsub=null}
+      if(u){syUI('\u0686\u0648\u0648\u06cc\u062a\u06d5 \u0698\u0648\u0648\u0631\u06d5\u0648\u06d5 ('+(u.email||'')+'). \u067e\u06d5\u06cc\u0648\u06d5\u0633\u062a \u062f\u06d5\u0628\u06ce\u062a\u2026');syStart()}
+      else syUI('\u0647\u06ce\u0634\u062a\u0627 \u0646\u06d5\u0686\u0648\u0648\u06cc\u062a\u06d5 \u0698\u0648\u0648\u0631\u06d5\u0648\u06d5. \u0628\u06c6 \u0647\u0627\u0648\u0628\u06d5\u0634\u06a9\u0631\u062f\u0646 \u06a9\u0631\u062a\u06d5 \u0644\u06d5 \u00ab\u0686\u0648\u0648\u0646\u06d5\u0698\u0648\u0648\u0631\u06d5\u0648\u06d5 \u0628\u06d5 Google\u00bb \u0628\u06a9\u06d5.');
+    });
+  });
+}
+function syIn(){
+  var pr=new firebase.auth.GoogleAuthProvider();pr.setCustomParameters({prompt:'select_account'});
+  firebase.auth().signInWithPopup(pr).catch(function(e){
+    if(/popup-blocked|operation-not-supported|popup-closed-by-user|cancelled-popup/.test(e.code||'')){if(e.code==='auth/popup-closed-by-user'){syUI('\u067e\u06d5\u0646\u062c\u06d5\u0631\u06d5\u06cc \u0686\u0648\u0648\u0646\u06d5\u0698\u0648\u0648\u0631\u06d5\u0648\u06d5 \u062f\u0627\u062e\u0631\u0627.');return}firebase.auth().signInWithRedirect(pr);return}
+    syUI('\u0647\u06d5\u06b5\u06d5 \u0644\u06d5 \u0686\u0648\u0648\u0646\u06d5\u0698\u0648\u0648\u0631\u06d5\u0648\u06d5: '+(e.code||e.message));
+  });
+}
+function syRef(){return SY.db.collection('users').doc(SY.user.uid).collection('app').doc('timer')}
+function syStart(){
+  SY.unsub=syRef().onSnapshot(function(sn){
+    if(sn.metadata.hasPendingWrites)return;
+    if(!sn.exists){SY.last='';syPush();return}
+    var d=sn.data()||{},rc=null;try{rc=JSON.parse(d.c)}catch(e){}
+    if(!rc){syUI('\u062f\u0627\u062a\u0627\u06cc \u0626\u06c6\u0646\u06b5\u0627\u06cc\u0646 \u062a\u06ce\u06a9\u0686\u0648\u0648\u06d5.');return}
+    var rm=rc._mt||0,lm=cfg._mt||0;
+    if(d.c===JSON.stringify(cfg)){SY.last=d.c;syUI('\u0647\u0627\u0648\u0628\u06d5\u0634 \u06a9\u0631\u0627\u0648\u06d5 \u2713 '+sytm());return}
+    if(SY.qp||rm<lm){SY.last='';syPush();return}
+    syApply(d.c,rc);
+  },function(e){syUI('\u0647\u06d5\u06b5\u06d5 \u0644\u06d5 \u067e\u06d5\u06cc\u0648\u06d5\u0646\u062f\u06cc: '+(e.code||e.message))});
+}
+function syQ(){if(!window.SY||!SY.user||SY.mute)return;SY.qp=1;clearTimeout(SY.qt);SY.qt=setTimeout(syPush,1200)}
+function syPush(){
+  SY.qp=0;if(!SY.user)return;
+  if(!cfg._mt)cfg._mt=Date.now();
+  var js=JSON.stringify(cfg);if(js===SY.last)return;
+  if(js.length>900000){syUI('\u062f\u0627\u062a\u0627\u06a9\u06d5 \u0632\u06c6\u0631 \u06af\u06d5\u0648\u0631\u06d5\u06cc\u06d5 \u0628\u06c6 \u0647\u0627\u0648\u0628\u06d5\u0634\u06a9\u0631\u062f\u0646.');return}
+  SY.last=js;syUI('\u062f\u06d5\u0646\u06ce\u0631\u062f\u0631\u06ce\u062a\u2026');
+  syRef().set({c:js,dev:SY.dev,t:firebase.firestore.FieldValue.serverTimestamp()}).then(function(){syUI('\u0647\u0627\u0648\u0628\u06d5\u0634 \u06a9\u0631\u0627\u0648\u06d5 \u2713 '+sytm())}).catch(function(e){SY.last='';syUI('\u0647\u06d5\u06b5\u06d5 \u0644\u06d5 \u0646\u0627\u0631\u062f\u0646: '+(e.code||e.message))});
+}
+function syApply(js,rc){
+  var a=document.activeElement;
+  if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.type!=='button'&&a.type!=='checkbox'){clearTimeout(SY.pd);SY.pd=setTimeout(function(){syApply(js,rc)},2500);return}
+  try{localStorage.setItem('lt1_prev',localStorage.getItem('lt1'))}catch(e){}
+  cfg=rc;if(!cfg.b)cfg.b=defB();if(!cfg.x)cfg.x=defX();fixX();
+  SY.mute=1;save();SY.mute=0;SY.last=js;
+  if($('pr').className!=='open'){
+    var vis=['n','c','x','r','s'].filter(function(t){return!$('p-'+t).hidden})[0];
+    if(vis==='c')cal();else if(vis==='x')xr();else if(vis==='r')rcr();else if(vis==='s')rs();
+    tK='';
+  }
+  syUI('\u0646\u0648\u06ce\u06a9\u0631\u0627\u06cc\u06d5\u0648\u06d5 \u0644\u06d5 \u0626\u0627\u0645\u06ce\u0631\u06ce\u06a9\u06cc \u062a\u0631\u06d5\u0648\u06d5 \u2713 '+sytm());
+}
+syInit();
 setInterval(xtick,250);
 tick();
 setInterval(tick,250);
