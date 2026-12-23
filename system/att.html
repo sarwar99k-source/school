@@ -246,7 +246,7 @@ function dk(d){return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())
 function pd(k){var a=k.split('-');return new Date(+a[0],+a[1]-1,+a[2])}
 function addD(k,n){var d=pd(k);d.setDate(d.getDate()+n);return dk(d)}
 function ad(s){return String(s)}
-function fd(k){var d=pd(k);return DN[d.getDay()]+' '+d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear()}
+function fd(k){var d=pd(k);return DN[d.getDay()]+' '+d.getFullYear()+'/'+p2(d.getMonth()+1)+'/'+p2(d.getDate())}
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
 function norm(s){return String(s).replace(/[\u064B-\u065F\u0640\u200c\u200d]/g,'').replace(/[\u064a\u0649\u06ce]/g,'\u06cc').replace(/\u0643/g,'\u06a9').replace(/[\u0647\u06d5]/g,'\u0647').replace(/[\u06c6\u06c7]/g,'\u0648').replace(/\u06b5/g,'\u0644').replace(/\u0695/g,'\u0631').replace(/\u06a4/g,'\u0641').replace(/[\u0623\u0625\u0622\u0621]/g,'\u0627').replace(/\s+/g,' ').trim()}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
