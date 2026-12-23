@@ -78,7 +78,7 @@ body.mo{overflow:hidden}
 #mod.on{display:flex}
 .mbar{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;max-width:1040px;width:100%;margin:0 auto}
 .mbar b{flex:1;font-size:17px}
-#frm{flex:1;width:100%;max-width:1040px;margin:0 auto;border:none;background:var(--bg);border-radius:20px 20px 0 0}
+#frm,#fra{flex:1;width:100%;max-width:1040px;margin:0 auto;border:none;background:var(--bg);border-radius:20px 20px 0 0}
 /* settings */
 .card{background:var(--card);border:1px solid var(--bd);border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:12px}
 .card h3{margin:0;font-size:16px}
@@ -90,6 +90,20 @@ body.mo{overflow:hidden}
 .seg button.on{background:var(--card);font-weight:800;box-shadow:0 2px 8px rgba(0,0,0,.08)}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--bg);color:var(--tx);text-decoration:none;font-size:14px}
 .btnx{height:48px;border-radius:16px;border:1px solid var(--bd);background:var(--t3);color:var(--i3);font-weight:800;font-size:15px}
+/* attendance card */
+.attc{background:var(--card);border:1px solid var(--bd);border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.attc .hd{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.attc .hd b{font-size:15px}
+.attc .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.attc .nums div{background:var(--bg);border-radius:16px;padding:10px 12px}
+.attc .nums b{display:block;font-size:26px;font-weight:800;line-height:1.2}
+.attc .nums span{font-size:12px;color:var(--mut)}
+.attc .cls{display:flex;gap:6px;flex-wrap:wrap}
+.attc .cls span{font-size:12px;padding:4px 10px;border-radius:99px;background:var(--t3);color:var(--i3);font-weight:600}
+.attc .go{height:48px;border-radius:16px;border:none;background:var(--pri);color:var(--prix);font-weight:800;font-size:15px}
+#v-no{flex-direction:column;align-items:center;justify-content:center;min-height:100%;padding:24px;text-align:center;gap:14px}
+#v-no img{width:96px;height:96px;border-radius:50%;background:#fff;padding:3px}
+#v-no .e{direction:ltr;color:var(--mut);font-size:14px}
 @media (min-width:760px){
   .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
   .hero{grid-column:span 2;grid-row:span 2}
@@ -123,6 +137,14 @@ body.mo{overflow:hidden}
   <div class="lfoot" id="lyear"></div>
 </div>
 
+<div id="v-no" class="v">
+  <img data-lg alt="">
+  <h2 style="margin:0;font-size:20px" id="nomsg">ئەم جیمێڵە ڕێگەی پێنەدراوە</h2>
+  <div class="e" id="noem"></div>
+  <p class="muted" style="margin:0;max-width:340px;line-height:1.9;font-size:14px" id="notx">بۆ بەکارهێنانی سیستەمەکە، بەڕێوەبەری قوتابخانە دەبێت جیمێڵەکەت زیاد بکات. دوای ئەوە دووبارە بچۆ ژوورەوە.</p>
+  <button class="btnx" id="sout2" style="padding:0 24px">دەرچوون</button>
+</div>
+
 <div id="v-app" class="v">
   <div class="page" id="p-home">
     <div class="hdr">
@@ -130,7 +152,7 @@ body.mo{overflow:hidden}
       <div class="who"><div class="hi" id="hi">سڵاو</div><div class="ttl">ئەمڕۆ چی هەیە؟</div></div>
       <button class="ibtn" id="thb" aria-label="گۆڕینی ڕووناک و تاریک"></button>
     </div>
-    <div class="grid">
+    <div class="grid" id="tgrid">
       <div class="hero" id="hero">
         <div class="r1"><span class="nm" id="hnm">—</span><span class="bdg" id="hbd">…</span></div>
         <div class="cd" id="hcd">--:--</div>
@@ -143,12 +165,18 @@ body.mo{overflow:hidden}
         <div class="mini"><span class="k">تاقیکردنەوەی داهاتوو</span><span class="n" id="mex" style="color:var(--amb)">—</span></div>
       </div>
     </div>
-    <div class="sec">بەشەکان</div>
-    <div class="grid mods">
+    <div class="attc" id="attc">
+      <div class="hd"><b id="atth">ئامادەبوونی ئەمڕۆ</b><span class="muted" style="font-size:12px" id="atts"></span></div>
+      <div class="nums"><div><b id="anp">—</b><span>ئامادە</span></div><div><b id="ana" style="color:var(--red)">—</b><span>غائب</span></div><div><b id="anl" style="color:var(--amb)">—</b><span>مۆڵەت</span></div></div>
+      <div class="cls" id="acls"></div>
+      <button class="go" data-mod="att">تۆمارکردنی غیاب</button>
+    </div>
+    <div class="sec" id="msec">بەشەکان</div>
+    <div class="grid mods" id="mods">
       <button class="tile" data-mod="n"><span class="ic" style="background:var(--t1)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--i1)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg></span><b>کاتژمێری وانەکان</b><small>زەنگ و خشتەی ڕۆژانە</small></button>
       <button class="tile" data-mod="x"><span class="ic" style="background:var(--t2)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--i2)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span><b>تاقیکردنەوە و چاودێران</b><small>ڕۆژەکان، کەرتەکان، چاودێران</small></button>
       <button class="tile" data-mod="r"><span class="ic" style="background:var(--t3)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--i3)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span><b>تۆمار: غائب و مۆڵەت</b><small>تۆمار و چاپکردن</small></button>
-      <button class="tile" data-mod="att"><span class="tag">قۆناغی 2</span><span class="ic" style="background:var(--t4)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--i4)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span><b>ئامادەبوونی قوتابیان</b><small>ئێستا لە ئەپە کۆنەکەدا</small></button>
+      <button class="tile" data-mod="att"><span class="ic" style="background:var(--t4)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--i4)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span><b>ئامادەبوونی قوتابیان</b><small>غیاب، مۆڵەت، ئاگاداری</small></button>
       <button class="tile" data-mod="c"><span class="ic" style="background:var(--t5)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--i5)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><b>ڕۆژژمێر</b><small>پشووەکان و ڕۆژانی دەوام</small></button>
       <button class="tile" data-mod="s"><span class="ic" style="background:var(--t6)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--i6)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></span><b>ڕێکخستنی کاتژمێر</b><small>خشتە، زەنگ، پاشەکەوت</small></button>
     </div>
@@ -167,14 +195,19 @@ body.mo{overflow:hidden}
         <div class="seg" id="thseg"><button data-th="auto">خۆکار</button><button data-th="light">ڕووناک</button><button data-th="dark">تاریک</button></div>
         <div class="muted" style="font-size:13px">«خۆکار» بەپێی ڕێکخستنی مۆبایل یان کۆمپیوتەرەکەت دەگۆڕێت.</div>
       </div>
-      <div class="card">
+      <div class="card adm">
+        <h3>مامۆستایان و قوتابیان</h3>
+        <div class="muted" style="font-size:13px;line-height:1.9">زیادکردنی مامۆستایانی ڕابەری پۆل، هێنانی لیستی قوتابیان لە Excel، و ڕێکخستنی ئامادەبوون.</div>
+        <button class="btnx" id="gotch" style="background:var(--t1);color:var(--i1)">کردنەوە</button>
+      </div>
+      <div class="card adm">
         <h3>لینکەکانی ئێستا (وەک خۆیان دەمێننەوە)</h3>
         <a class="row" href="../" target="_blank" rel="noopener"><span>کاتژمێری وانەکان (لینکی کۆن)</span><span aria-hidden="true">↖</span></a>
         <a class="row" href="https://claude.ai/artifact/6sG7Zdj5AWLP87EqfCuE7o" target="_blank" rel="noopener"><span>ئامادەبوونی قوتابیان</span><span aria-hidden="true">↖</span></a>
       </div>
       <div class="card">
         <h3>دەربارە</h3>
-        <div class="muted" style="font-size:13px;line-height:1.9">سیستەمی کارگێڕی قوتابخانەی بنەڕەتی قەیوان — قۆناغی 1. بەشی ئامادەبوون و مامۆستایانی ڕابەری پۆل لە قۆناغی 2 زیاد دەکرێن.</div>
+        <div class="muted" style="font-size:13px;line-height:1.9">سیستەمی کارگێڕی قوتابخانەی بنەڕەتی قەیوان — قۆناغی 2.</div>
       </div>
     </div>
   </div>
@@ -182,12 +215,13 @@ body.mo{overflow:hidden}
   <div id="mod">
     <div class="mbar"><button class="ibtn" id="mback" aria-label="گەڕانەوە"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><b id="mtl"></b></div>
     <iframe id="frm" title="کاتژمێری وانەکان"></iframe>
+    <iframe id="fra" title="ئامادەبوونی قوتابیان" hidden></iframe>
   </div>
 
   <nav class="nav" aria-label="ڕێڕەوی سەرەکی">
     <button data-go="home" class="on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>سەرەکی</button>
-    <button data-go="n"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/></svg>کاتژمێر</button>
-    <button data-go="x"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5"/></svg>تاقیکردنەوە</button>
+    <button data-go="n" class="adm"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/></svg>کاتژمێر</button>
+    <button data-go="att"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>ئامادەبوون</button>
     <button data-go="set"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>ڕێکخستن</button>
   </nav>
 </div>
@@ -198,14 +232,14 @@ var FBC={apiKey:"AIzaSyCzK7tBPgz040kaPzqcMxua4aHx8Utkddc",authDomain:"qaiwan-sch
 var ATT='https://claude.ai/artifact/6sG7Zdj5AWLP87EqfCuE7o';
 var DN=['یەکشەممە','دووشەممە','سێشەممە','چوارشەممە','پێنجشەممە','هەینی','شەممە'];
 var MN=['کانوونی دووەم','شوبات','ئازار','نیسان','ئایار','حوزەیران','تەمموز','ئاب','ئەیلوول','تشرینی یەکەم','تشرینی دووەم','کانوونی یەکەم'];
-var MT={n:'کاتژمێری وانەکان',x:'تاقیکردنەوە و چاودێران',r:'تۆمار: غائب و مۆڵەت',c:'ڕۆژژمێر',s:'ڕێکخستنی کاتژمێر'};
+var MT={att:'ئامادەبوونی قوتابیان',n:'کاتژمێری وانەکان',x:'تاقیکردنەوە و چاودێران',r:'تۆمار: غائب و مۆڵەت',c:'ڕۆژژمێر',s:'ڕێکخستنی کاتژمێر'};
 function $(i){return document.getElementById(i)}
 function kd(s){return String(s)}
 function p2(n){return(n<10?'0':'')+n}
 function key(d){return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())}
 function tm(t){var d=new Date(t);return kd((d.getHours()%12||12)+':'+p2(d.getMinutes()))}
 function dur(s){s=Math.max(0,Math.ceil(s));var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return kd(h?h+':'+p2(m)+':'+p2(x):p2(m)+':'+p2(x))}
-function show(id){['v-login','v-app'].forEach(function(v){$(v).classList.toggle('on',v===id)})}
+function show(id){['v-login','v-app','v-no'].forEach(function(v){$(v).classList.toggle('on',v===id)})}
 
 /* ---------- theme ---------- */
 var TH='auto';try{TH=localStorage.getItem('qs_th')||'auto'}catch(e){}
@@ -218,7 +252,7 @@ function applyTh(){
   document.querySelector('meta[name=theme-color]').content=t==='dark'?'#0E1320':'#0F6B4F';
   $('thb').innerHTML=t==='dark'?SUN:MOON;
   [].forEach.call($('thseg').children,function(b){b.classList.toggle('on',b.dataset.th===TH)});
-  try{var fd=$('frm').contentDocument;if(fd&&fd.documentElement)fd.documentElement.setAttribute('data-theme',t)}catch(e){}
+  ['frm','fra'].forEach(function(id){try{var fd=$(id).contentDocument;if(fd&&fd.documentElement)fd.documentElement.setAttribute('data-theme',t)}catch(e){}});
 }
 function setTh(v){TH=v;try{localStorage.setItem('qs_th',v)}catch(e){}applyTh()}
 mq.addEventListener&&mq.addEventListener('change',function(){if(TH==='auto')applyTh()});
@@ -268,7 +302,7 @@ function sname(c){return c.ex?'تاقیکردنەوە':((cfg.s[c.si]||{}).n||'')
 function tick(){
   var now=Date.now(),d=new Date(now);
   $('ldn').textContent=DN[d.getDay()];$('ldd').textContent=kd(d.getDate());$('ldm').textContent=MN[d.getMonth()]+' '+kd(d.getFullYear());
-  var h=d.getHours();$('hi').textContent=(h<12?'بەیانی باش':h<17?'نیوەڕۆ باش':'ئێوارە باش')+(U&&U.displayName?'، '+U.displayName.split(' ')[0]:'');
+  var h=d.getHours();$('hi').textContent=(h<12?'بەیانی باش':h<17?'نیوەڕۆ باش':'ئێوارە باش')+(ROLE.n?'، '+ROLE.n:(U&&U.displayName?'، '+U.displayName.split(' ')[0]:''));
   if(!cfg){$('hnm').textContent='کاتژمێری وانەکان';$('hbd').textContent='داتا نییە';$('hcd').textContent='--:--';$('hpb').style.width='0';$('hs1').textContent='کاتژمێرەکە بکەرەوە بۆ ڕێکخستن';$('hs2').textContent='';$('mlc').textContent='—';$('mex').textContent='—';return}
   var w=where(now),run=LC?LC._run:null;
   if(w.c){
@@ -292,7 +326,7 @@ function tick(){
 /* ---------- navigation ---------- */
 var cur='home';
 function go(v){
-  if(v==='home'||v==='set'){cur=v;$('p-home').hidden=v!=='home';$('p-set').hidden=v!=='set';$('mod').classList.remove('on');document.body.classList.remove('mo');window.scrollTo(0,0)}
+  if(v==='home'||v==='set'){cur=v;$('p-home').hidden=v!=='home';$('p-set').hidden=v!=='set';$('mod').classList.remove('on');document.body.classList.remove('mo');window.scrollTo(0,0);if(v==='home')attDraw()}
   else openMod(v);
   navUpd();
 }
@@ -325,9 +359,17 @@ function skin(){try{var d=$('frm').contentDocument;if(!d||d.getElementById('qs-s
   var l=d.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap';d.head.appendChild(l);
   var st=d.createElement('style');st.id='qs-skin';st.textContent=SKIN;d.head.appendChild(st)}catch(e){}}
 var curMod='',fLoaded=false;
+var aLoaded=false,aAfter=null;
 function openMod(t){
-  if(t==='att'){window.open(ATT,'_blank','noopener');return}
+  if(t!=='att'&&!ROLE.admin)t='att';
   cur='mod';curMod=t;$('mtl').textContent=MT[t]||'';$('mod').classList.add('on');document.body.classList.add('mo');
+  $('frm').hidden=t==='att';$('fra').hidden=t!=='att';
+  if(t==='att'){
+    var a=$('fra');
+    if(!aLoaded){aLoaded=true;a.onload=function(){applyTh();if(aAfter){var x=aAfter;aAfter=null;setTimeout(function(){try{a.contentWindow.qsGo(x)}catch(e){}},400)}};a.src='att.html'}
+    else if(aAfter){try{a.contentWindow.qsGo(aAfter)}catch(e){}aAfter=null}
+    return;
+  }
   var f=$('frm');
   if(!fLoaded){fLoaded=true;f.onload=function(){skin();applyTh();clickTab(curMod)};f.src='../?in=sys'}
   else clickTab(t);
@@ -338,6 +380,7 @@ document.addEventListener('click',function(e){
   var m=e.target.closest('[data-mod]');if(m){openMod(m.dataset.mod);navUpd()}
 });
 $('mback').onclick=function(){go('home')};
+$('gotch').onclick=function(){aAfter='m';openMod('att');navUpd()};
 
 /* ---------- sign-in ---------- */
 var U=null,db=null,unsub=null;
@@ -355,17 +398,64 @@ function signIn(){
   });
 }
 $('gin').onclick=signIn;
-$('sout').onclick=function(){if(window.firebase)firebase.auth().signOut()};
+$('sout').onclick=$('sout2').onclick=function(){if(window.firebase)firebase.auth().signOut()};
+var ROLE={admin:false,cls:[],n:''},AUN=[];
 function onUser(u){
-  U=u;if(unsub){unsub();unsub=null}CC=null;pick();
+  U=u;if(unsub){unsub();unsub=null}AUN.forEach(function(f){f()});AUN=[];CC=null;pick();
   if(!u){show('v-login');$('gin').disabled=false;$('ginl').textContent='چوونەژوورەوە بە Google';return}
+  var em=(u.email||'').toLowerCase();
   $('unm').textContent=u.displayName||'';$('uem').textContent=u.email||'';
   if(u.photoURL){$('uimg').src=u.photoURL;$('uimg').hidden=false}
-  show('v-app');go(cur==='mod'?'home':cur);tick();
-  unsub=db.collection('users').doc(u.uid).collection('app').doc('timer').onSnapshot(function(sn){
-    var d=sn.exists&&sn.data();try{CC=d&&d.c?JSON.parse(d.c):null}catch(e){CC=null}pick();tick();
-  },function(){});
+  $('gin').disabled=true;$('ginl').textContent='دەپشکنرێت…';lerr('');
+  var aref=db.collection('admins').doc(em);
+  aref.get().then(function(d){return d.exists},function(){return false}).then(function(ex){return ex||aref.set({a:1,t:Date.now()}).then(function(){return true},function(){return false})}).then(function(isA){
+    if(isA)return{admin:true,cls:[]};
+    return db.collection('teachers').doc(em).get().then(function(d){return d.exists?{admin:false,cls:(d.data().cls||[]).slice(),n:d.data().n||''}:null},function(e){throw e});
+  }).then(function(r){
+    if(!r){$('noem').textContent=u.email||'';show('v-no');return}
+    ROLE=r;applyRole();show('v-app');go(cur==='mod'?'home':cur);tick();attWatch();
+    if(ROLE.admin)unsub=db.collection('users').doc(u.uid).collection('app').doc('timer').onSnapshot(function(sn){
+      var d=sn.exists&&sn.data();try{CC=d&&d.c?JSON.parse(d.c):null}catch(e){CC=null}pick();tick();
+    },function(){});
+  }).catch(function(e){$('gin').disabled=false;$('ginl').textContent='چوونەژوورەوە بە Google';lerr('نەتوانرا دەسەڵات بپشکنرێت: '+((e&&e.code)||'')+'. پەڕەکە نوێ بکەرەوە.')});
 }
+function applyRole(){
+  var a=ROLE.admin;
+  [].forEach.call(document.querySelectorAll('.adm'),function(e){e.hidden=!a});
+  $('tgrid').hidden=!a;$('mods').hidden=!a;$('msec').hidden=!a;
+  if(!a){$('atth').textContent='پۆلەکەت — ئەمڕۆ';}
+}
+/* today's attendance numbers */
+var AC={},AR={},AL={},AHOL={},ASET={days:[0,1,2,3,4]};
+function attWatch(){
+  var t=key(new Date()),on=function(f){AUN.push(f)},ignore=function(){};
+  function cls(id,x){if(x){AC[id]=x.st||[];AC[id].n=x.g+' '+x.s;AC[id].o=x.o||0}else delete AC[id];attDraw()}
+  if(ROLE.admin){
+    on(db.collection('classes').onSnapshot(function(sn){AC={};sn.docs.forEach(function(d){cls(d.id,d.data())});attDraw()},ignore));
+    on(db.collection('rec').where('k','==',t).onSnapshot(function(sn){AR={all:sn.docs.map(function(d){return d.data()})};attDraw()},ignore));
+    on(db.collection('lv').where('t','>=',t).onSnapshot(function(sn){AL={all:sn.docs.map(function(d){return d.data()})};attDraw()},ignore));
+  }else ROLE.cls.forEach(function(c){
+    on(db.collection('classes').doc(c).onSnapshot(function(d){cls(c,d.exists?d.data():null)},ignore));
+    on(db.collection('rec').where('cl','==',c).where('k','==',t).onSnapshot(function(sn){AR[c]=sn.docs.map(function(d){return d.data()});attDraw()},ignore));
+    on(db.collection('lv').where('cl','==',c).onSnapshot(function(sn){AL[c]=sn.docs.map(function(d){return d.data()});attDraw()},ignore));
+  });
+  on(db.collection('hol').doc(t).onSnapshot(function(d){AHOL=d.exists?{v:1}:{};attDraw()},ignore));
+  on(db.collection('cfg').doc('att').onSnapshot(function(d){if(d.exists&&d.data().days)ASET.days=d.data().days;attDraw()},ignore));
+}
+function attDraw(){
+  var t=key(new Date()),dw=new Date().getDay(),sch=ASET.days.indexOf(dw)>=0;if(AHOL.v)sch=!sch;
+  var ids=Object.keys(AC).sort(function(a,b){return AC[a].o-AC[b].o}),tot=0,rec={},lv={},a=0,l=0,perA={};
+  ids.forEach(function(c){tot+=AC[c].length});
+  Object.keys(AR).forEach(function(k){AR[k].forEach(function(x){rec[x.s]=x.v})});
+  Object.keys(AL).forEach(function(k){AL[k].forEach(function(x){if(x.f<=t&&x.t>=t)lv[x.s]=1})});
+  ids.forEach(function(c){AC[c].forEach(function(s){var v=rec[s.id]||(lv[s.id]?'l':'p');if(v==='a'){a++;perA[c]=(perA[c]||0)+1}else if(v==='l')l++})});
+  $('atts').textContent=tot?(ROLE.admin?ids.length+' پۆل · '+tot+' قوتابی':ids.map(function(c){return AC[c].n}).join('، ')):'';
+  if(!tot){$('anp').textContent='—';$('ana').textContent='—';$('anl').textContent='—';$('acls').innerHTML='<span style="background:var(--t2);color:var(--i2)">'+(ROLE.admin?'هێشتا لیستی قوتابیان زیاد نەکراوە — لە ڕێکخستن ← مامۆستایان و قوتابیان':'هێشتا پۆلەکەت ئامادە نییە')+'</span>';return}
+  if(!sch){$('anp').textContent='—';$('ana').textContent='—';$('anl').textContent='—';$('acls').innerHTML='<span style="background:var(--t1);color:var(--i1)">ئەمڕۆ پشووە</span>';return}
+  $('anp').textContent=tot-a-l;$('ana').textContent=a;$('anl').textContent=l;
+  $('acls').innerHTML=ids.filter(function(c){return perA[c]}).map(function(c){return'<span>'+esc(AC[c].n)+': '+perA[c]+' غائب</span>'}).join('');
+}
+function esc(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
 readLocal();
 show('v-login');
 if(!CAN){lerr('ئەم سیستەمە تەنها لە لینکی sarwar99k-source.github.io/school/system کاردەکات.');$('ginl').textContent='چوونەژوورەوە بە Google'}
