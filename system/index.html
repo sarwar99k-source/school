@@ -207,7 +207,7 @@ body.mo{overflow:hidden}
       </div>
       <div class="card">
         <h3>دەربارە</h3>
-        <div class="muted" style="font-size:13px;line-height:1.9">سیستەمی کارگێڕی قوتابخانەی بنەڕەتی قەیوان — قۆناغی 2.</div>
+        <div style="font-size:14px;line-height:1.9"><b>سیستەمی کارگێڕی قوتابخانەی بنەڕەتی قەیوان</b><div class="muted" style="font-size:13px">زانست · سەرکەوتن · هەماهەنگی</div><p style="margin:8px 0">ئەم سیستەمە لەلایەن کارگێڕی قوتابخانەی بنەڕەتی قەیوان دامەزراوە لە ساڵی 2026، بۆ ئاسانکاری بەڕێوەبردنی ئیش و کاری قوتابخانە.</p><div class="muted" style="font-size:13px">سەرپەرشتیار: سەروەر محمد<br>پەیوەندی: <a href="tel:07717579699" dir="ltr">07717579699</a><br>وەشانی 2.0</div></div>
       </div>
     </div>
   </div>
@@ -301,7 +301,7 @@ function nextExam(d){
 function sname(c){return c.ex?'تاقیکردنەوە':((cfg.s[c.si]||{}).n||'')}
 function tick(){
   var now=Date.now(),d=new Date(now);
-  $('ldn').textContent=DN[d.getDay()];$('ldd').textContent=kd(d.getDate());$('ldm').textContent=MN[d.getMonth()]+' '+kd(d.getFullYear());
+  $('ldn').textContent=DN[d.getDay()];$('ldd').textContent=kd(d.getDate());$('ldm').textContent=d.getFullYear()+'/'+p2(d.getMonth()+1)+'/'+p2(d.getDate());
   var h=d.getHours();$('hi').textContent=(h<12?'بەیانی باش':h<17?'نیوەڕۆ باش':'ئێوارە باش')+(ROLE.n?'، '+ROLE.n:(U&&U.displayName?'، '+U.displayName.split(' ')[0]:''));
   if(!cfg){$('hnm').textContent='کاتژمێری وانەکان';$('hbd').textContent='داتا نییە';$('hcd').textContent='--:--';$('hpb').style.width='0';$('hs1').textContent='کاتژمێرەکە بکەرەوە بۆ ڕێکخستن';$('hs2').textContent='';$('mlc').textContent='—';$('mex').textContent='—';return}
   var w=where(now),run=LC?LC._run:null;
